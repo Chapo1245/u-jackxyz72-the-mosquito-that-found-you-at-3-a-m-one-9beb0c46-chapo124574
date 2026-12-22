@@ -1,17 +1,11 @@
 import os
 
-LINE = "3 a.m. Airbnb review: cozy curtain hem, breakfast was your right ankle. Five stars."
+LINE = "3:10 a.m., hand dangling off the bed: read your palm, bit the lifeline—your future itches."
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 100 and "\n" not in LINE
-    try:
-        os.makedirs("/output", exist_ok=True)
-        output_dir = "/output"
-    except OSError:
-        output_dir = os.path.join(os.getcwd(), "output")
-        os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
